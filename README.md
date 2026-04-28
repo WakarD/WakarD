@@ -1,4 +1,4 @@
-# Hi, I'm [Wakar] 👋
+# Hi, I'm Wakar 👋
 
 ### 👨‍💻 Software Developer | Python & Automation Specialist
 I am a Software Developer with experience in building robust applications. I specialize in **Python**, focusing on creating clean, maintainable code for remote-first teams.
@@ -22,7 +22,8 @@ I am a Software Developer with experience in building robust applications. I spe
 ---
 
 ### 📫 Connect with Me
-- 📧 [wakardabre@gmail.com]
+- 📧 [wakardabre@gmail.com](mailto:wakardabre@gmail.com)
+- 💼 [LinkedIn](www.linkedin.com/in/wakar-d)
 - 🌍 Based in India (IST) | Available for Worldwide Remote Work
 
 ---
