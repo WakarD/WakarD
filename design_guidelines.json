@@ -1,0 +1,126 @@
+{
+  "theme_archetype": {
+    "primary": "Archetype 6 (Vibrant Play) + Archetype 1 (Organic & Earthy) hybrid",
+    "theme": "Light mode primary, Dark mode supported",
+    "reasoning": "EduBuddy AI spans 6-year-olds to college grads. It needs to be universally approachable and friendly (Vibrant Play) but retain academic trust and clarity (Organic & Earthy). Blue and white provide a professional, calm environment that enhances focus, while soft gradients reduce cognitive load."
+  },
+  "colors": {
+    "light": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "primary": "#0052FF",
+      "primary_hover": "#0040CC",
+      "secondary": "#00B4D8",
+      "accent": "#F59E0B",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "border": "#E2E8F0"
+    },
+    "dark": {
+      "background": "#0B0F19",
+      "surface": "#111827",
+      "primary": "#3B82F6",
+      "primary_hover": "#60A5FA",
+      "secondary": "#38BDF8",
+      "accent": "#FCD34D",
+      "text_primary": "#F8FAFC",
+      "text_secondary": "#94A3B8",
+      "border": "#1E293B"
+    },
+    "gradients": {
+      "brand_soft": "bg-gradient-to-r from-blue-500 to-cyan-400",
+      "text_accent": "bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Nunito, sans-serif"
+    },
+    "rules": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-none",
+      "h2": "text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight",
+      "h3": "text-xl md:text-2xl font-semibold",
+      "body": "text-base md:text-lg leading-relaxed text-slate-600 dark:text-slate-300",
+      "labels": "text-xs font-bold uppercase tracking-[0.2em] text-slate-500"
+    },
+    "setup": "Install fonts via Google Fonts. Add to index.css: @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap'); Apply to Tailwind config."
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "section_spacing": "py-24 md:py-32",
+    "card_padding": "p-6 md:p-8",
+    "border_radius": "rounded-2xl md:rounded-3xl",
+    "grids": {
+      "marketing": "grid grid-cols-1 md:grid-cols-12 gap-8",
+      "dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-blue-600 text-white rounded-full px-8 py-4 font-semibold hover:bg-blue-700 hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-blue-500/30",
+      "secondary": "bg-white text-blue-600 border-2 border-blue-100 rounded-full px-8 py-4 font-semibold hover:bg-blue-50 hover:border-blue-200 transition-all duration-300 dark:bg-slate-800 dark:text-blue-400 dark:border-slate-700 dark:hover:bg-slate-700"
+    },
+    "cards": {
+      "default": "bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300",
+      "glass": "bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-700 shadow-lg"
+    },
+    "inputs": {
+      "chat": "w-full bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 rounded-full px-6 py-4 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 transition-all text-lg"
+    },
+    "navbar": "fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50"
+  },
+  "media_urls": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1760865245533-4d2d9101f9ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGdyYWRpZW50JTIwYmx1ZSUyMHdoaXRlfGVufDB8fHx8MTc3ODMzOTM3OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract blue and white light streaks. Use for hero ambient background with low opacity or mix-blend mode."
+    },
+    "student_hero": {
+      "url": "https://images.unsplash.com/photo-1758270705172-07b53627dfcb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwdXNpbmclMjBsYXB0b3AlMjBzdHVkeWluZ3xlbnwwfHx8fDE3NzgzMzkzNDR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Diverse group of students gathered around a laptop. Primary hero image for homepage."
+    },
+    "student_focused": {
+      "url": "https://images.unsplash.com/photo-1758612898312-708f2ffdcd53?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxzdHVkZW50JTIwdXNpbmclMjBsYXB0b3AlMjBzdHVkeWluZ3xlbnwwfHx8fDE3NzgzMzkzNDR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Young boy studying at a laptop and notebook. Great for feature sections focused on younger students or study focus."
+    },
+    "campus_building": {
+      "url": "https://images.unsplash.com/photo-1603958956194-cf9718dba4b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBzY2hvb2wlMjBidWlsZGluZ3xlbnwwfHx8fDE3NzgzMzkzNzV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Modern educational building. Use for About section or institutional trust blocks."
+    }
+  },
+  "pages": {
+    "Home": {
+      "strategy": "Marketing Tetris Grid. Layer the student_hero image over the hero_background. Ensure text overlay contrast is high. Include an animated organic marquee for 'Supported Subjects' or 'Partner Schools'."
+    },
+    "AIChatbot": {
+      "strategy": "Focus mode. Hide excessive navigation. Wide central column (max-w-3xl) to maximize reading comfort. Soft bubble for AI (primary light blue with white text), solid bubble for user (white/dark grey with dark text). Sticky input at bottom with prominent Voice Icon (Mic) using Lucide-react."
+    },
+    "Dashboard": {
+      "strategy": "Control Room Grid. Dense but breathable. Top-level KPIs (Quizzes completed, current streak, weak subjects). Progress signals using accessible green/amber colors. Strip out all decorative gradients here—focus purely on data."
+    },
+    "NotesAndQuiz": {
+      "strategy": "Card-based layout. Generous padding (p-8). Staggered entrance animations. Use distinct, subtle pastel background colors for different subjects (e.g., pale blue for Math, pale green for Science)."
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use thick stroke width (2.5) for a friendly, approachable aesthetic. No thin, corporate-style icons."
+  },
+  "animations": {
+    "hover": "Scale 105, slight Y translation (-4px), increased shadow. Ensure it feels tactile and responsive.",
+    "page_load": "Framer motion staggered fade-in up. No bouncy physics, keep it smooth and intentional.",
+    "marquee": "Use a slow-moving organic marquee for subjects or testimonials. Do not make it look like a stock ticker."
+  },
+  "accessibility": {
+    "contrast": "Ensure white text on primary blue meets WCAG AA.",
+    "focus": "All interactive elements MUST have explicit focus states: `focus:ring-4 focus:ring-blue-500/20 focus:outline-none`.",
+    "test_ids": "Mandatory `data-testid` on all buttons, links, inputs, and major containers."
+  },
+  "instructions_to_main_agent": [
+    "Install and configure Tailwind with custom fonts (Outfit for headings, Nunito for sans). Override default Shadcn fonts.",
+    "Customize Shadcn components heavily: Change the default `rounded-md` to `rounded-2xl` or `rounded-3xl` to fit the playful, modern EdTech theme.",
+    "Build the multi-language switcher (EN, HI, GU) as a premium dropdown in the navbar.",
+    "Implement the Chatbot page with a scrollable history area and a fixed bottom input containing a microphone icon for the requested voice feature.",
+    "Ensure the layout is completely mobile responsive, switching from bento grids to single columns seamlessly."
+  ]
+}
