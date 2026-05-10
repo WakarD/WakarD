@@ -8,7 +8,7 @@ import {
   Target, Eye, Compass,
 } from "lucide-react";
 
-const FOUNDER_IMG = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&q=85&w=900";
+const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_study-buddy-1113/artifacts/z3xc2n82_1DC6EA82-5B2E-4E10-82E4-7F8E0E4D8FE6.PNG";
 
 const GALLERY = [
   { url: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?crop=entropy&cs=srgb&fm=jpg&q=85&w=600", caption: "Building EduBuddy" },
