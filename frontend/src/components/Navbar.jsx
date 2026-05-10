@@ -59,7 +59,7 @@ export default function Navbar() {
           {/* Lang */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-blue-300 transition-colors" data-testid="lang-switcher">
+              <button className="flex items-center gap-1.5 px-3 py-2 min-w-[44px] min-h-[44px] rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-blue-300 transition-colors" data-testid="lang-switcher">
                 <Globe className="w-4 h-4" strokeWidth={2.5} />
                 <span>{LANGS.find(l => l.code === lang)?.label}</span>
               </button>
@@ -76,7 +76,7 @@ export default function Navbar() {
           {/* Theme */}
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-full border border-slate-200 dark:border-slate-700 hover:border-blue-300 transition-colors"
+            className="p-2 min-w-[44px] min-h-[44px] grid place-items-center rounded-full border border-slate-200 dark:border-slate-700 hover:border-blue-300 transition-colors"
             data-testid="theme-toggle"
           >
             {theme === "dark" ? <Sun className="w-4 h-4" strokeWidth={2.5} /> : <Moon className="w-4 h-4" strokeWidth={2.5} />}
@@ -99,7 +99,7 @@ export default function Navbar() {
             </div>
           )}
 
-          <button onClick={() => setOpen(!open)} className="lg:hidden p-2 rounded-full border border-slate-200 dark:border-slate-700" data-testid="mobile-menu-btn">
+          <button onClick={() => setOpen(!open)} className="lg:hidden p-3 min-w-[44px] min-h-[44px] grid place-items-center rounded-full border border-slate-200 dark:border-slate-700" data-testid="mobile-menu-btn">
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>

@@ -65,7 +65,7 @@ export default function Founder() {
                     alt="Wakar Dabre — Founder of EduBuddy AI"
                     loading="eager"
                     decoding="async"
-                    fetchpriority="high"
+                    fetchPriority="high"
                     className="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105"
                     data-testid="founder-photo"
                   />
