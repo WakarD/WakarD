@@ -14,6 +14,7 @@ from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
 import io
+import re
 import tempfile
 
 from emergentintegrations.llm.chat import LlmChat, UserMessage, FileContentWithMimeType
@@ -293,9 +294,10 @@ async def list_notes(subject: Optional[str] = None, education_level: Optional[st
     if education_level:
         query["education_level"] = education_level
     if q:
+        safe_q = re.escape(q)
         query["$or"] = [
-            {"title": {"$regex": q, "$options": "i"}},
-            {"content": {"$regex": q, "$options": "i"}},
+            {"title": {"$regex": safe_q, "$options": "i"}},
+            {"content": {"$regex": safe_q, "$options": "i"}},
         ]
     notes = await db.notes.find(query, {"_id": 0}).limit(200).to_list(200)
     return {"notes": notes}
