@@ -48,18 +48,17 @@ export default function Founder() {
     <div className="pt-16 overflow-hidden">
       {/* ===== HERO ===== */}
       <section className="relative">
-        {/* Animated background blobs */}
+        {/* Soft static background blobs */}
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="blob-float absolute -top-32 -left-20 w-[28rem] h-[28rem] rounded-full bg-gradient-to-br from-indigo-400 via-fuchsia-400 to-pink-400 dark:from-indigo-700 dark:via-fuchsia-700 dark:to-pink-700 opacity-40 dark:opacity-30 blur-[100px]" />
-          <div className="blob-float absolute top-20 right-0 w-[26rem] h-[26rem] rounded-full bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-400 dark:from-cyan-700 dark:via-sky-700 dark:to-violet-700 opacity-50 dark:opacity-25 blur-[100px]" style={{ animationDelay: "2s" }} />
-          <div className="blob-float absolute bottom-0 left-1/3 w-[20rem] h-[20rem] rounded-full bg-gradient-to-br from-orange-300 via-amber-300 to-pink-300 dark:from-orange-700 dark:via-amber-700 dark:to-pink-700 opacity-40 dark:opacity-20 blur-[100px]" style={{ animationDelay: "4s" }} />
+          <div className="absolute -top-32 -left-20 w-[28rem] h-[28rem] rounded-full bg-gradient-to-br from-indigo-300 via-fuchsia-300 to-pink-300 dark:from-indigo-800 dark:via-fuchsia-800 dark:to-pink-800 opacity-30 dark:opacity-25 blur-[100px]" />
+          <div className="absolute top-20 right-0 w-[26rem] h-[26rem] rounded-full bg-gradient-to-br from-cyan-200 via-sky-300 to-violet-300 dark:from-cyan-800 dark:via-sky-800 dark:to-violet-800 opacity-40 dark:opacity-20 blur-[100px]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 pt-12 sm:pt-16 pb-20 md:pb-28 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Photo */}
           <div className="lg:col-span-5 order-1 lg:order-1 fade-up">
             <div className="relative mx-auto max-w-sm sm:max-w-md">
-              <div className="relative glow-ring rounded-[2rem] p-1.5 bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-500 shadow-2xl shadow-fuchsia-500/30">
+              <div className="relative rounded-[2rem] p-1.5 bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-500 shadow-xl shadow-fuchsia-500/20">
                 <div className="relative rounded-[1.75rem] overflow-hidden bg-white dark:bg-slate-900">
                   <img
                     src={FOUNDER_IMG}
@@ -222,7 +221,7 @@ export default function Founder() {
       {/* ===== WHY ===== */}
       <RevealSection className="py-20 md:py-28 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-950" />
-        <div className="absolute -z-10 top-20 right-10 w-64 h-64 rounded-full bg-gradient-to-br from-cyan-300 to-violet-300 dark:from-cyan-900 dark:to-violet-900 opacity-30 blur-3xl blob-float" />
+        <div className="absolute -z-10 top-20 right-10 w-64 h-64 rounded-full bg-gradient-to-br from-cyan-200 to-violet-200 dark:from-cyan-900 dark:to-violet-900 opacity-30 blur-3xl" />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-600 dark:text-fuchsia-400">Why EduBuddy AI?</div>
@@ -278,8 +277,8 @@ export default function Founder() {
       <section className="py-20 md:py-32 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-fuchsia-600 to-orange-500" />
-          <div className="blob-float absolute -top-20 -left-20 w-[28rem] h-[28rem] rounded-full bg-cyan-300/30 blur-3xl" />
-          <div className="blob-float absolute -bottom-20 -right-20 w-[28rem] h-[28rem] rounded-full bg-pink-300/30 blur-3xl" style={{ animationDelay: "3s" }} />
+          <div className="blob-float absolute -top-20 -left-20 w-[28rem] h-[28rem] rounded-full bg-cyan-300/25 blur-3xl" />
+          <div className="blob-float absolute -bottom-20 -right-20 w-[28rem] h-[28rem] rounded-full bg-pink-300/25 blur-3xl" style={{ animationDelay: "9s" }} />
           {/* dot grid */}
           <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
             <defs>
