@@ -115,6 +115,45 @@ def test_notes_search(session):
     assert len(r.json()["notes"]) >= 1
 
 
+def test_notes_search_regex_injection_protected(session):
+    """Security: q='.*' should be escaped and return 0 results, not all."""
+    r = session.get(f"{API}/notes", params={"q": ".*"})
+    assert r.status_code == 200
+    notes = r.json()["notes"]
+    assert len(notes) == 0, f"Regex injection vulnerability: got {len(notes)} notes for q='.*'"
+
+
+def test_notes_search_regex_injection_special_chars(session):
+    """Security: special regex chars should not cause errors."""
+    for q in ["[", "(", "\\", "+", "^.*$"]:
+        r = session.get(f"{API}/notes", params={"q": q})
+        assert r.status_code == 200, f"Failed for q={q!r}: {r.text}"
+
+
+# ----- SECURITY: AUTH -----
+def test_dashboard_no_token(session):
+    r = session.get(f"{API}/dashboard")
+    assert r.status_code in (401, 403)
+
+
+def test_dashboard_tampered_token(session):
+    r = session.get(f"{API}/dashboard", headers={"Authorization": "Bearer not.a.valid.jwt.token"})
+    assert r.status_code in (401, 403)
+
+
+def test_signup_invalid_email(session):
+    r = session.post(f"{API}/auth/signup", json={
+        "name": "X", "email": "not-an-email", "password": "abc12345", "education_level": "STD 10"
+    })
+    assert r.status_code in (400, 422)
+
+
+def test_login_nosql_injection(session):
+    r = session.post(f"{API}/auth/login", json={"email": {"$ne": None}, "password": {"$ne": None}})
+    # Should not authenticate; either reject as invalid input or 401
+    assert r.status_code in (400, 401, 422)
+
+
 def test_note_get_and_pdf(session):
     r = session.get(f"{API}/notes")
     note_id = r.json()["notes"][0]["id"]

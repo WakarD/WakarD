@@ -1,0 +1,31 @@
+{
+  "summary": "Iteration 2 mobile-first QA. Backend: 21/21 pytest pass (added regex injection protection tests for q='.*' and special chars; auth no-token & tampered-JWT 401; NoSQL injection rejected; invalid email 422). Frontend tested at 360x800, 390x844, 768x1024, 1440x900: home/dashboard/notes/founder/quiz/chatbot/contact/theme all work, no horizontal overflow at any viewport. Hindi & Gujarati i18n verified — both Devanagari and Gujarati scripts render correctly with all expected keywords (होम/ट्यूटर/नोट्स/क्विज़ and હોમ/ટ્યુટર/નોટ્સ/ક્વિઝ). Language switcher Radix dropdown click DOES translate content (resolved iter1 open item). Founder page shows Wakar Dabre photo (1024px naturalWidth, src match), tagline 'Building smart AI-powered education for future students.', 'Built with love' & 'Building EduBuddy' chips. Mobile hamburger drawer opens with 8 links. Login → /dashboard works. Notes: 20 cards, search 'fraction'→1, modal opens. Theme toggle adds .dark on <html>. Contact form submits and shows 'Message sent' toast.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Navbar (mobile)", "issue": "Language switcher uses Tailwind class 'hidden sm:flex' (visible only >=640px) AND is NOT included in the mobile hamburger drawer. Result: users at 360x800 (Android) and 390x844 (iPhone) cannot switch language at all from the UI. Spec requires 'mobile hamburger opens drawer with all 6 links + lang switcher'.", "selector": "[data-testid='lang-switcher']", "priority": "HIGH"},
+      {"component": "Navbar (mobile-menu-btn)", "issue": "Hamburger tap target is 38x38px, slightly below the WCAG/Apple-recommended 44x44px minimum touch target.", "selector": "[data-testid='mobile-menu-btn']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Add the language switcher (3 options EN/HI/GU) inside the mobile drawer in /app/frontend/src/components/Navbar.jsx (or remove the 'hidden sm:flex' so it's always visible). Currently mobile users on 360-639px have no way to change language.",
+    "Bump hamburger button (data-testid='mobile-menu-btn') padding to satisfy >=44x44px tap target (e.g., p-3 instead of p-2)."
+  ],
+  "critical_code_review_comments": [
+    "server.py is monolithic (~600 lines); split into routers/{auth,notes,quizzes,chat,dashboard}.py + services/seed.py once features grow past the 700-line guideline.",
+    "JWT_SECRET default 'edubuddy_secret_change_me_in_prod' is committed in /app/backend/.env — acceptable for preview, but rotate before production deploy.",
+    "Notes.jsx note cards use data-testid='note-{id}' (not 'note-card-{id}'); fine, but document the convention so testing agents can write accurate selectors.",
+    "Console warning: 'Invalid DOM property fetchpriority. Did you mean fetchPriority?' — somewhere an <img> uses lowercase fetchpriority instead of the React-correct camelCase fetchPriority. Cosmetic, but fix for clean console."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (21/21)", "frontend": "~92% (1 mobile lang-switcher gap, 1 minor tap-target)"},
+  "test_credentials": "test1@edu.com / test1234 (verified). Pytest also creates a fresh signup with random email each run.",
+  "seed_data_creation": "No new seed; backend auto-seeds 20 notes + 6 quizzes on startup if empty.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression at /app/backend/tests/backend_test.py runs in ~43s including 3 LLM calls (EN/HI/GU chat) and now includes regex injection + JWT/auth security tests (21 total). Use viewport 390x844 and 360x800 for mobile QA. Workaround for lang switcher in tests: page.evaluate(\"localStorage.setItem('edubuddy_lang','hi')\") then page.reload(); BUT also confirmed UI dropdown click on [data-testid='lang-switcher'] works correctly when viewport >= 640px. Note testid conventions: notes use data-testid='note-{id}' / 'read-{id}' / 'pdf-{id}', mobile menu button is 'mobile-menu-btn' (not 'mobile-menu-toggle'), drawer is 'mobile-menu'.",
+  "rca of the issue": "Mobile lang-switcher invisibility: in /app/frontend/src/components/Navbar.jsx line 62, the lang-switcher button has className 'hidden sm:flex …' which uses Tailwind's sm breakpoint (640px). On phones <640px wide it is display:none, AND the mobile drawer markup (line 109) only renders nav links — no <LangSwitcher/>. Fix: either (a) include the LangSwitcher block inside the data-testid='mobile-menu' drawer, or (b) change 'hidden sm:flex' to just 'flex' so the button is always visible in the navbar."
+}
